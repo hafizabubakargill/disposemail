@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
 const intlMiddleware = createMiddleware({
     locales: ['en', 'es', 'pt', 'ru', 'zh'],
@@ -7,7 +7,19 @@ const intlMiddleware = createMiddleware({
     localePrefix: 'as-needed'
 });
 
+// Pages that have a Markdown version (see app/md). Only English, unprefixed URLs.
+const MARKDOWN_PATH = /^\/(blog(\/[a-z0-9-]+)?)?\/?$/;
+
 export default function middleware(request: NextRequest) {
+    if (
+        request.method === 'GET' &&
+        (request.headers.get('accept') || '').includes('text/markdown') &&
+        MARKDOWN_PATH.test(request.nextUrl.pathname)
+    ) {
+        const url = request.nextUrl.clone();
+        url.pathname = '/md' + (request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname.replace(/\/$/, ''));
+        return NextResponse.rewrite(url);
+    }
     const response = intlMiddleware(request);
     // Expose the requested path to server components so the root layout can build
     // a correct per-page canonical / hreflang set (see app/[locale]/layout.tsx).

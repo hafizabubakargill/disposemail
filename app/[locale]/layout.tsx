@@ -9,6 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@/components/Analytics";
+import { WebMcp } from "@/components/WebMcp";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 
@@ -110,6 +111,7 @@ if(c){gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',
                 </Script>
 
                 <Analytics />
+                <WebMcp />
 
                 <NextIntlClientProvider messages={messages}>
                     <ThemeProvider
