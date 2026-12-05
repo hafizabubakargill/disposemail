@@ -30,6 +30,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     {' · '}
                     <Link href="/data-breach-checker" className="text-blue-600 dark:text-blue-400 font-semibold underline">{tr(locale, 'Data breach checker')}</Link>
                 </p>
+                <p>
+                    {tr(locale, 'Questions or feedback?')}{' '}
+                    <a href="mailto:support@disposemail.xyz" className="text-blue-600 dark:text-blue-400 font-semibold underline">support@disposemail.xyz</a>
+                </p>
             </section>
 
             {/* --- AD VALUE: FEATURES GRID --- */}
@@ -306,6 +310,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
+                        "@type": "WebApplication",
+                        "name": "DisposeMail",
+                        "url": "https://disposemail.xyz",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any (web browser)",
+                        "description": "Free disposable email inbox with no signup. Messages and the address are deleted automatically after one hour.",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                        "publisher": { "@type": "Organization", "name": "DisposeMail", "url": "https://disposemail.xyz" }
+                    })
+                }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
                         "@type": "WebSite",
                         "name": "DisposeMail",
                         "url": "https://disposemail.xyz",
@@ -327,7 +347,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "support@disposemail.xyz" },
                         "sameAs": [
                             "https://www.instagram.com/dispose_mail",
-                            "https://alternativeto.net/software/disposemail/about/"
+                            "https://alternativeto.net/software/disposemail/about/",
+                            "https://www.saashub.com/disposemail-xyz",
+                            "https://chromewebstore.google.com/detail/disposemail-%E2%80%94-instant-tem/pfeljfajppgglbddgknmpgaioimijfjo"
                         ]
                     })
                 }}
@@ -344,7 +366,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                                 "name": "What is a disposable email address?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "A disposable email address is a temporary, secure email address that expires after a short period, allowing you to receive emails without revealing your true identity."
+                                    "text": "A disposable email address is a temporary email address that expires after a short period, so you can receive a message without giving out your real address."
                                 }
                             },
                             {
@@ -352,7 +374,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                                 "name": "Are the emails completely anonymous?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "Yes, DisposeMail requires no registration and logs no personal data, ensuring complete anonymity."
+                                    "text": "You do not need an account to use DisposeMail. Like any website it still receives your IP address when you connect, so it is private from the sites you sign up to, not anonymous from us or your network."
                                 }
                             }
                         ]
