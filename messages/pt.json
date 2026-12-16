@@ -78,7 +78,7 @@
     "q7": "Ele suporta anexos?",
     "a7": "Sim, nosso sistema analisa o conteúdo MIME completo. Embora tenhamos o objetivo de tornar o texto e o conteúdo HTML legíveis, também permitimos que você visualize e processe estruturas de mensagens completamente.",
     "q8": "É DisposeMail ou DisposalMail?",
-    "a8": "As pessoas costumam pesquisar por <b>disposalmail</b>, <b>disposal temp mail</b>, <b>disposmail</b> ou <b>dispose mail</b>. Se você digita <b>disposalmail.com</b> ou disposemail.xyz, você está procurando por um e-mail temporário seguro. Somos oficialmente DisposeMail, mas fornecemos os serviços de 'disposal mail' que você precisa.",
+    "a8": "As pessoas costumam pesquisar por <b>disposalmail</b>, <b>disposal temp mail</b>, <b>disposmail</b> ou <b>dispose mail</b>. Se você digita <b>disposalmail.com</b> ou disposemail.app, você está procurando por um e-mail temporário seguro. Somos oficialmente DisposeMail, mas fornecemos os serviços de 'disposal mail' que você precisa.",
     "q9": "Preciso atualizar a página para ver novos e-mails?",
     "a9": "Não. Nossa conexão em tempo real (WebSockets) envia cada e-mail ao seu navegador assim que chega ao nosso servidor, então você não precisa atualizar. Se a conexão cair, a página volta a verificar a cada poucos segundos.",
     "q10": "Posso recuperar um endereço depois de expirar?",

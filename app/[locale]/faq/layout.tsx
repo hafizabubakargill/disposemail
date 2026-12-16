@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'FAQ — DisposeMail Disposable Email',
         description: 'Everything you need to know about DisposeMail: how temp emails work, security, privacy, and how to use them.',
-        url: 'https://disposemail.xyz/faq',
+        url: 'https://disposemail.app/faq',
         type: 'website',
     },
 };

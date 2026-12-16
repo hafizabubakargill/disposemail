@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         title: t('meta_title'),
         description: t('meta_desc'),
         robots: { index: false, follow: true },
-        alternates: { canonical: `https://disposemail.xyz/${locale === 'en' ? '' : locale + '/'}api-docs` },
+        alternates: { canonical: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}api-docs` },
     };
 }
 

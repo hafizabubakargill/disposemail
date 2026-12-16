@@ -16,7 +16,7 @@ export const KNOWN_DISPOSABLE_DOMAINS = [
     'yopmail.fr',
 ];
 
-export const OWN_DOMAINS = [...BASE_DOMAINS, 'disposemail.xyz'];
+export const OWN_DOMAINS = [...BASE_DOMAINS, 'disposemail.xyz', 'disposemail.app', 'disposemail.co'];
 
 export type DisposableVerdict = 'known' | 'own' | 'unlisted';
 

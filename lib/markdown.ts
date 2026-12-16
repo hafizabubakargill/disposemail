@@ -1,6 +1,6 @@
 import { getSortedPosts, getPostBySlug } from './blog';
 
-const SITE = 'https://disposemail.xyz';
+const SITE = 'https://disposemail.app';
 
 function decode(s: string): string {
     return s

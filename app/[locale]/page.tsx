@@ -312,12 +312,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         "@context": "https://schema.org",
                         "@type": "WebApplication",
                         "name": "DisposeMail",
-                        "url": "https://disposemail.xyz",
+                        "url": "https://disposemail.app",
                         "applicationCategory": "UtilitiesApplication",
                         "operatingSystem": "Any (web browser)",
                         "description": "Free disposable email inbox with no signup. Messages and the address are deleted automatically after one hour.",
                         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-                        "publisher": { "@type": "Organization", "name": "DisposeMail", "url": "https://disposemail.xyz" }
+                        "publisher": { "@type": "Organization", "name": "DisposeMail", "url": "https://disposemail.app" }
                     })
                 }}
             />
@@ -328,7 +328,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         "@context": "https://schema.org",
                         "@type": "WebSite",
                         "name": "DisposeMail",
-                        "url": "https://disposemail.xyz",
+                        "url": "https://disposemail.app",
                         "description": "Secure Disposable Email Generator and Free Privacy Tools."
                     })
                 }}
@@ -340,8 +340,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         "@context": "https://schema.org",
                         "@type": "Organization",
                         "name": "DisposeMail",
-                        "url": "https://disposemail.xyz",
-                        "logo": "https://disposemail.xyz/logo.svg",
+                        "url": "https://disposemail.app",
+                        "logo": "https://disposemail.app/logo.svg",
                         "email": "support@disposemail.xyz",
                         "founder": { "@type": "Person", "name": "Hafiz Abubakar Gill" },
                         "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "support@disposemail.xyz" },

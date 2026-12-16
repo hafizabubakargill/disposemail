@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Contact DisposeMail',
         description: 'Reach out to DisposeMail for support, privacy inquiries, or any questions about our free disposable email service.',
-        url: 'https://disposemail.xyz/contact',
+        url: 'https://disposemail.app/contact',
         type: 'website',
     },
 };

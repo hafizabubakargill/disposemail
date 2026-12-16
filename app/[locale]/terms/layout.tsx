@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Terms of Service — DisposeMail',
         description: 'DisposeMail terms of service: free to use, no storage, no personal data, for lawful purposes only.',
-        url: 'https://disposemail.xyz/terms',
+        url: 'https://disposemail.app/terms',
         type: 'website',
     },
 };

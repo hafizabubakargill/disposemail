@@ -14,7 +14,7 @@ export async function GET(request: Request) {
         // Fetch from XposedOrNot (Free, No API Key, limits to 1 req/sec but we are acting as a proxy)
         const res = await fetch(`https://api.xposedornot.com/v1/check-email/${encodeURIComponent(email)}`, {
             headers: {
-                'User-Agent': 'Mozilla/5.0 (compatible; DisposeMail/1.0; +https://disposemail.xyz)',
+                'User-Agent': 'Mozilla/5.0 (compatible; DisposeMail/1.0; +https://disposemail.app)',
                 'Accept': 'application/json'
             }
         });
