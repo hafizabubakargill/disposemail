@@ -1,7 +1,7 @@
 export default {
     // 1. HANDLER FOR INCOMING EMAILS
     async email(message, env, ctx) {
-        const WEBHOOK_URL = "https://disposemail.xyz/x-feed/webhook/email"; // Keep this line
+        const WEBHOOK_URL = "https://disposemail.app/x-feed/webhook/email"; // Keep this line
 
         const recipient = message.to;
         const sender = message.from;
@@ -79,7 +79,7 @@ export default {
             if (emailsToRescue.length === 0) return new Response(JSON.stringify({ count: 0 }), { headers: { "Content-Type": "application/json" } });
 
             // Forward to Server
-            const rescueResponse = await fetch("https://disposemail.xyz/x-feed/rescue", {
+            const rescueResponse = await fetch("https://disposemail.app/x-feed/rescue", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

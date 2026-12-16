@@ -6,7 +6,7 @@ const https = require('https');
 
 const CREDENTIALS_PATH = path.join(__dirname, '../google-credentials.json');
 const HISTORY_PATH = path.join(__dirname, '../indexing_history.json');
-const SITEMAP_URL = 'https://disposemail.xyz/sitemap.xml';
+const SITEMAP_URL = 'https://disposemail.app/sitemap.xml';
 
 async function fetchSitemap() {
     return new Promise((resolve, reject) => {
