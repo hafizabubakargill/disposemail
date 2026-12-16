@@ -97,6 +97,21 @@ app.prepare().then(async () => {
     // Apply Global Site Limiter to everything
     server.use(globalSiteLimiter);
 
+    // Domain move: legacy hosts 301 to CANONICAL_HOST (default disposemail.app; set CANONICAL_HOST=off to disable).
+    // Machine endpoints stay reachable on the old host so the Cloudflare email worker, the
+    // browser extension and live sockets keep working during the transition.
+    const CANONICAL_HOST = (process.env.CANONICAL_HOST || 'disposemail.app').toLowerCase().replace(/^off$/, '');
+    const LEGACY_HOSTS = new Set(['disposemail.xyz', 'www.disposemail.xyz', 'disposemail.co', 'www.disposemail.co', 'www.' + CANONICAL_HOST]);
+    const KEEP_ON_LEGACY = /^\/(api|api-v1|x-feed|internal|socket\.io-live|\.well-known)(\/|\?|$)/;
+    server.use((req, res, next) => {
+        if (!CANONICAL_HOST) return next();
+        const host = (req.headers.host || '').toLowerCase().replace(/:\d+$/, '');
+        if (host !== CANONICAL_HOST && LEGACY_HOSTS.has(host) && !KEEP_ON_LEGACY.test(req.url)) {
+            return res.redirect(301, 'https://' + CANONICAL_HOST + req.url);
+        }
+        next();
+    });
+
     // SEO: Redirect www to non-www
     server.use((req, res, next) => {
         if (req.headers.host && req.headers.host.startsWith('www.')) {
@@ -108,7 +123,7 @@ app.prepare().then(async () => {
 
     // SEO: Redirect all alternate sitemap URLs to official /sitemap.xml
     server.get(['/sitemap_index.xml', '/sitemap-index.xml', '/sitemap1.xml', '/sitemap_index.xml.gz'], (req, res) => {
-        return res.redirect(301, 'https://disposemail.xyz/sitemap.xml');
+        return res.redirect(301, 'https://disposemail.app/sitemap.xml');
     });
 
     // --- 1. CORE API WRAPPER ---
@@ -317,7 +332,7 @@ app.prepare().then(async () => {
                         method: 'GET',
                         redirect: 'manual',
                         headers: {
-                            'User-Agent': 'Mozilla/5.0 (compatible; ImageProxy/1.1; +https://disposemail.xyz)',
+                            'User-Agent': 'Mozilla/5.0 (compatible; ImageProxy/1.1; +https://disposemail.app)',
                             'Accept': 'image/webp,image/apng,image/*,*/*;q=0.8'
                         },
                         signal: AbortSignal.timeout(5000)

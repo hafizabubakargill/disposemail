@@ -29,7 +29,7 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         mainEntity: {
             '@type': 'Organization',
             name: 'DisposeMail',
-            url: 'https://disposemail.xyz',
+            url: 'https://disposemail.app',
             email: SUPPORT_EMAIL,
             founder: { '@type': 'Person', name: AUTHOR_NAME },
         },

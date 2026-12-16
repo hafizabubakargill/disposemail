@@ -152,7 +152,7 @@ export async function POST(req: Request) {
                     <div style="color: #e2e8f0; white-space: pre-wrap; font-style: italic;">"${safeMessage}"</div>
                 </div>
 
-                <p style="color: #94a3b8; font-size: 14px;">Best regards,<br><strong style="color: #f8fafc;">DisposeMail Team</strong><br><a href="https://disposemail.xyz" style="color: #60a5fa; text-decoration: none;">https://disposemail.xyz</a></p>
+                <p style="color: #94a3b8; font-size: 14px;">Best regards,<br><strong style="color: #f8fafc;">DisposeMail Team</strong><br><a href="https://disposemail.app" style="color: #60a5fa; text-decoration: none;">https://disposemail.app</a></p>
             </div>`;
 
             await transporter.sendMail({

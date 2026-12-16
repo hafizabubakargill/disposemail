@@ -4,7 +4,7 @@
 // 2. Add the string to this array.
 // 3. Re-deploy.
 //
-// NOTE: disposemail.xyz is intentionally excluded so traffic is spread
+// NOTE: disposemail.xyz, disposemail.app and disposemail.co are intentionally excluded so traffic is spread
 // across the alternative domains to balance load.
 
 export const BASE_DOMAINS = [

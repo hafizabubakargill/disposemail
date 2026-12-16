@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'Privacy Policy — DisposeMail',
         description: 'DisposeMail collects no personal data, stores no logs, and auto-deletes all emails. Read our full privacy policy.',
-        url: 'https://disposemail.xyz/privacy',
+        url: 'https://disposemail.app/privacy',
         type: 'website',
     },
 };

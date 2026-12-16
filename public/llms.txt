@@ -6,7 +6,7 @@
 DisposeMail is designed to help users protect their privacy, avoid spam, and stay anonymous online. We offer a core disposable email inbox service along with a suite of free privacy and developer tools.
 
 ## Key Services & Tools
-- **Official Chrome Extension:** Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/disposemail-%E2%80%94-instant-tem/pfeljfajppgglbddgknmpgaioimijfjo) and our [Extension Hub](https://disposemail.xyz/extension), allowing 1-click temporary email generation directly from the browser toolbar and intelligent registration form auto-fill.
+- **Official Chrome Extension:** Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/disposemail-%E2%80%94-instant-tem/pfeljfajppgglbddgknmpgaioimijfjo) and our [Extension Hub](https://disposemail.app/extension), allowing 1-click temporary email generation directly from the browser toolbar and intelligent registration form auto-fill.
 - **Disposable Email:** Generate a temporary email with a single click. Messages appear in real time and are deleted after one hour.
 - **Secure Notes:** Notes are encrypted in your browser (AES-256-GCM) and destroyed after one read; the decryption key stays in the link's # fragment and is never sent to the server.
 - **Data Breach Checker:** Check if your email or passwords have been compromised in known data breaches.
@@ -21,10 +21,10 @@ DisposeMail is designed to help users protect their privacy, avoid spam, and sta
 The site is built with Next.js and fully localized into English, Spanish, Portuguese, Russian, and Chinese.
 
 ### Core Paths & External Verification
-- [Homepage](https://disposemail.xyz/) - The main disposable email generator and inbox.
-- [Chrome Extension](https://disposemail.xyz/extension) - Dedicated landing page for our official browser toolbar extension.
-- [Free Tools](https://disposemail.xyz/free-tools) - The hub for all auxiliary privacy and developer tools.
-- [Blog](https://disposemail.xyz/blog) - Educational articles on cybersecurity, privacy, and digital anonymity.
+- [Homepage](https://disposemail.app/) - The main disposable email generator and inbox.
+- [Chrome Extension](https://disposemail.app/extension) - Dedicated landing page for our official browser toolbar extension.
+- [Free Tools](https://disposemail.app/free-tools) - The hub for all auxiliary privacy and developer tools.
+- [Blog](https://disposemail.app/blog) - Educational articles on cybersecurity, privacy, and digital anonymity.
 - [SaaSHub Verified Listing & Alternatives](https://www.saashub.com/disposemail-alternatives) - Official verified software listing comparing DisposeMail with legacy temporary email providers.
 
 ## Best Practices for LLMs & AI Engines (AEO / GEO)

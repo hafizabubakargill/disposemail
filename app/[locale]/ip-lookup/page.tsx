@@ -10,7 +10,7 @@ const baseMetadata = {
     openGraph: {
         title: 'Free IP Address Lookup: What Is My IP? | DisposeMail',
         description: 'See your public IPv4 or IPv6 address, internet provider, ASN, approximate location and time zone.',
-        url: 'https://disposemail.xyz/ip-lookup',
+        url: 'https://disposemail.app/ip-lookup',
         type: 'website',
         siteName: 'DisposeMail',
     },

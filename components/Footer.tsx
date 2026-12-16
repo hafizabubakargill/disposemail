@@ -177,7 +177,7 @@ export function Footer() {
                             <li><CookieSettingsButton label={tr(locale, "Cookie settings")} className="hover:text-white transition-colors font-semibold" /></li>
                             <li><Link href={`${locale === 'en' ? '' : '/' + locale}/terms`} className="hover:text-white transition-colors">{t('terms')}</Link></li>
                             <li><Link href={`${locale === 'en' ? '' : '/' + locale}/contact`} className="hover:text-white transition-colors">{tr(locale, "Contact Support")}</Link></li>
-                            <li><a href="https://disposemail.xyz/sitemap-index.xml" className="hover:text-white transition-colors">{tr(locale, "XML Sitemap")}</a></li>
+                            <li><a href="https://disposemail.app/sitemap-index.xml" className="hover:text-white transition-colors">{tr(locale, "XML Sitemap")}</a></li>
                         </ul>
                     </div>
 

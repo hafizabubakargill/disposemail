@@ -21,7 +21,7 @@ const inter = Inter({
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
-    const baseUrl = "https://disposemail.xyz";
+    const baseUrl = "https://disposemail.app";
     const rawPath = (await headers()).get('x-pathname') || '/';
     const stripped = rawPath.replace(/^\/(en|es|pt|ru|zh)(?=\/|$)/, '');
     const rest = stripped === '/' ? '' : stripped.replace(/\/$/, '');

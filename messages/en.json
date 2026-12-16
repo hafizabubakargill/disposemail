@@ -78,7 +78,7 @@
     "q7": "Does it support attachments?",
     "a7": "Yes, our system parses full MIME content. While we focus on making the text and HTML content readable, we also allow you to see and process message structures completely.",
     "q8": "Is it DisposeMail or DisposalMail?",
-    "a8": "People often search for <b>disposalmail</b>, <b>disposal temp mail</b>, <b>disposmail</b>, or <b>dispose mail</b>. Whether you type <b>disposalmail.com</b> or disposemail.xyz, you're looking for a secure temporary email. We are officially DisposeMail, but we provide the disposal mail services you need.",
+    "a8": "People often search for <b>disposalmail</b>, <b>disposal temp mail</b>, <b>disposmail</b>, or <b>dispose mail</b>. Whether you type <b>disposalmail.com</b> or disposemail.app, you're looking for a secure temporary email. We are officially DisposeMail, but we provide the disposal mail services you need.",
     "q9": "Do I need to refresh the page to see new emails?",
     "a9": "No. Our real-time connection (WebSockets) pushes each email to your browser as soon as it reaches our server, so you do not need to refresh. If the connection drops, the page falls back to checking every few seconds.",
     "q10": "Can I recover an address after it expires?",

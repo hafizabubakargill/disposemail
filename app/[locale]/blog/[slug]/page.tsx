@@ -40,25 +40,25 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             type: 'article',
             title: post.metaTitle || post.title,
             description: post.metaDescription || post.excerpt,
-            url: `https://disposemail.xyz/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
+            url: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
             siteName: 'DisposeMail',
             publishedTime: new Date(post.date).toString() === 'Invalid Date' ? undefined : new Date(post.date).toISOString(),
-            images: [{ url: `https://disposemail.xyz${post.image}`, alt: post.imageAlt || post.title }],
+            images: [{ url: `https://disposemail.app${post.image}`, alt: post.imageAlt || post.title }],
         },
         twitter: {
             card: 'summary_large_image',
             title: post.metaTitle || post.title,
             description: post.metaDescription || post.excerpt,
-            images: [`https://disposemail.xyz${post.image}`],
+            images: [`https://disposemail.app${post.image}`],
         },
         robots: noindex ? { index: false, follow: true } : undefined,
         alternates: {
-            canonical: `https://disposemail.xyz/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
+            canonical: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
             // Non-English post copies are noindexed (and untranslated ones redirect to English),
             // so only the English version is advertised as an alternate.
             languages: {
-                'en': `https://disposemail.xyz/blog/${slug}`,
-                'x-default': `https://disposemail.xyz/blog/${slug}`,
+                'en': `https://disposemail.app/blog/${slug}`,
+                'x-default': `https://disposemail.app/blog/${slug}`,
             },
         }
     };
@@ -82,12 +82,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         '@type': 'Article',
         headline: post.title,
         description: post.metaDescription || post.excerpt,
-        image: `https://disposemail.xyz${post.image}`,
+        image: `https://disposemail.app${post.image}`,
         datePublished: isNaN(published.getTime()) ? undefined : published.toISOString(),
         dateModified: post.updated ? new Date(post.updated + 'T00:00:00Z').toISOString() : undefined,
         author: { '@type': 'Organization', name: 'DisposeMail' },
-        publisher: { '@type': 'Organization', name: 'DisposeMail', url: 'https://disposemail.xyz' },
-        mainEntityOfPage: `https://disposemail.xyz/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
+        publisher: { '@type': 'Organization', name: 'DisposeMail', url: 'https://disposemail.app' },
+        mainEntityOfPage: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
     };
 
     return (

@@ -12,7 +12,7 @@ const baseMetadata: Metadata = {
     openGraph: {
         title: 'Email DNS & MX Lookup | DisposeMail',
         description: 'Lookup MX records (email servers), A/AAAA IP addresses, and TXT records (SPF, DMARC) for any domain. Live, private, client-side DNS queries.',
-        url: 'https://disposemail.xyz/domain-checker',
+        url: 'https://disposemail.app/domain-checker',
         type: 'website',
         siteName: 'DisposeMail',
     },

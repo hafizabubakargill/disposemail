@@ -26,7 +26,7 @@ export async function GET(request: Request) {
         let fallbackError = '';
 
         const headers = {
-            'User-Agent': 'Mozilla/5.0 (compatible; DisposeMail/1.0; +https://disposemail.xyz)',
+            'User-Agent': 'Mozilla/5.0 (compatible; DisposeMail/1.0; +https://disposemail.app)',
             'Accept': 'application/json'
         };
 

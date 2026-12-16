@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         description: useCase.description,
         robots: locale !== 'en' ? { index: false, follow: true } : undefined,
         alternates: {
-            canonical: `https://disposemail.xyz/${locale === 'en' ? '' : locale + '/'}${slug}`,
+            canonical: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}${slug}`,
             languages: {
-                'en': `https://disposemail.xyz/${slug}`,
-                'es': `https://disposemail.xyz/es/${slug}`,
-                'pt': `https://disposemail.xyz/pt/${slug}`,
-                'ru': `https://disposemail.xyz/ru/${slug}`,
-                'zh': `https://disposemail.xyz/zh/${slug}`,
-                'x-default': `https://disposemail.xyz/${slug}`,
+                'en': `https://disposemail.app/${slug}`,
+                'es': `https://disposemail.app/es/${slug}`,
+                'pt': `https://disposemail.app/pt/${slug}`,
+                'ru': `https://disposemail.app/ru/${slug}`,
+                'zh': `https://disposemail.app/zh/${slug}`,
+                'x-default': `https://disposemail.app/${slug}`,
             }
         }
     };

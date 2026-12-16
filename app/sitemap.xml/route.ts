@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { englishPosts } from '@/lib/blog-data/en';
 import { useCases } from '@/lib/use-cases';
+import { SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
 
-const BASE_URL = 'https://disposemail.xyz';
+const BASE_URL = SITE_URL;
 // English only until the translated pages are reviewed for quality.
 const LOCALES = ['en'];
 
