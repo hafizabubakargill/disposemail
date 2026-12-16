@@ -41,14 +41,14 @@ function renderTools() {
     if (!section) return;
     section.innerHTML = `
       <div class="tools-grid">
-        <a href="https://disposemail.xyz/test-card-generator" target="_blank" class="tool-btn">💳 Card Gen</a>
-        <a href="https://disposemail.xyz/password-generator" target="_blank" class="tool-btn">🔑 Password</a>
-        <a href="https://disposemail.xyz/uuid-generator" target="_blank" class="tool-btn">⚡ UUID Gen</a>
-        <a href="https://disposemail.xyz/hash-generator" target="_blank" class="tool-btn">#️⃣ Hash Gen</a>
-        <a href="https://disposemail.xyz/jwt-decoder" target="_blank" class="tool-btn">🔐 JWT Decode</a>
-        <a href="https://disposemail.xyz/json-formatter" target="_blank" class="tool-btn">📜 JSON Format</a>
+        <a href="https://disposemail.app/test-card-generator" target="_blank" class="tool-btn">💳 Card Gen</a>
+        <a href="https://disposemail.app/password-generator" target="_blank" class="tool-btn">🔑 Password</a>
+        <a href="https://disposemail.app/uuid-generator" target="_blank" class="tool-btn">⚡ UUID Gen</a>
+        <a href="https://disposemail.app/hash-generator" target="_blank" class="tool-btn">#️⃣ Hash Gen</a>
+        <a href="https://disposemail.app/jwt-decoder" target="_blank" class="tool-btn">🔐 JWT Decode</a>
+        <a href="https://disposemail.app/json-formatter" target="_blank" class="tool-btn">📜 JSON Format</a>
       </div>
-      <a href="https://disposemail.xyz/free-tools" target="_blank" class="view-all-btn">
+      <a href="https://disposemail.app/free-tools" target="_blank" class="view-all-btn">
         ✨ View All 10+ Free Developer Tools →
       </a>
     `;
@@ -56,7 +56,7 @@ function renderTools() {
 
 function updateInboxLink(address) {
     const link = document.getElementById('inbox-link');
-    link.href = 'https://disposemail.xyz';
+    link.href = 'https://disposemail.app';
 }
 
 let currentAddress = null;

@@ -12,7 +12,7 @@
     let activeInput = null;
 
     // Two-way live inbox sync when visiting disposemail.xyz directly
-    if (window.location.hostname.includes('disposemail.xyz')) {
+    if (/disposemail\.(xyz|app)$/.test(window.location.hostname)) {
         let lastSyncAddr = localStorage.getItem('disposemail_address');
         setInterval(() => {
             try {
