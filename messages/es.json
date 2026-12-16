@@ -284,7 +284,7 @@
     "feature2_desc": "Incluido en todos los planes."
   },
   "DataBreach": {
-    "metaTitle": "Comprobador de filtraciones: ¿tu correo aparece en una brecha de datos?",
+    "metaTitle": "Verificador de filtraciones de correo",
     "metaDesc": "Comprobación gratuita de filtraciones: consulta qué filtraciones conocidas incluyen tu correo y qué hacer después. Con datos de la base pública XposedOrNot.",
     "title": "Comprobador de violaciones de datos",
     "subtitle": "Verifique de forma segura si su correo electrónico o contraseñas han quedado expuestos en filtraciones conocidas de bases de datos.",
@@ -300,7 +300,7 @@
     "breachSources": "Fuentes de incumplimiento"
   },
   "SecureNotes": {
-    "metaTitle": "Notas seguras | Eliminar correo",
+    "metaTitle": "Notas seguras: mensajes cifrados de un solo uso",
     "metaDesc": "Crea notas secretas cifradas en tu navegador que se eliminan en cuanto se leen.",
     "creatorTitle": "Crear nota segura",
     "creatorSubtitle": "Escribe un mensaje secreto. Se cifra en tu navegador antes de subirse y recibes un enlace de un solo uso. En cuanto se lee, la nota se elimina.",

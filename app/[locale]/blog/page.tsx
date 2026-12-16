@@ -4,6 +4,8 @@ import { getSortedPosts } from "@/lib/blog";
 import { Link } from '@/i18n-nav';
 import { useTranslations } from 'next-intl';
 import { useParams } from "next/navigation";
+import { JsonLd, breadcrumbLd } from '@/components/JsonLd';
+import { pageUrl, SITE_URL } from '@/lib/site';
 
 export default function BlogPage() {
     const t = useTranslations('Blog');
@@ -11,6 +13,24 @@ export default function BlogPage() {
     const posts = getSortedPosts(locale as string);
     return (
         <div className="max-w-5xl mx-auto px-6 py-20">
+            <JsonLd data={{
+                '@context': 'https://schema.org',
+                '@type': 'CollectionPage',
+                name: 'DisposeMail Blog: Privacy and Email Guides',
+                url: pageUrl(locale as string, '/blog'),
+                description: 'Guides on disposable email, spam, online privacy and developer tools from the DisposeMail team.',
+                isPartOf: { '@type': 'WebSite', name: 'DisposeMail', url: SITE_URL },
+                mainEntity: {
+                    '@type': 'ItemList',
+                    itemListElement: posts.slice(0, 20).map((p, i) => ({
+                        '@type': 'ListItem',
+                        position: i + 1,
+                        url: pageUrl(locale as string, `/blog/${p.slug}`),
+                        name: p.title,
+                    })),
+                },
+            }} />
+            <JsonLd data={breadcrumbLd(locale as string, [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />
             <div className="text-center mb-16">
                 <h1 className="text-4xl md:text-6xl font-black tracking-tighter mb-4 text-gray-900 dark:text-white">
                     {t('title')}<span className="text-blue-600">.</span>

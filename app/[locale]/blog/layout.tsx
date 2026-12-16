@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { localizeMeta } from '@/lib/tr';
 
 const baseMetadata: Metadata = {
-    title: 'Privacy & Security Blog | DisposeMail — Tips, Guides & News',
+    title: 'Privacy & Security Blog: Tips and Guides',
     description: 'Learn how to protect your digital privacy, stop spam, and stay anonymous online. Expert guides on disposable email, cybersecurity, and data protection from the DisposeMail team.',
     openGraph: {
         title: 'Privacy & Security Blog | DisposeMail',

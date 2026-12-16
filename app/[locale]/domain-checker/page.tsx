@@ -3,9 +3,10 @@ import DomainCheckerTool from '@/components/DomainCheckerTool';
 import { getLocale } from 'next-intl/server';
 import { Link } from '@/i18n-nav';
 import { tr, localizeMeta } from '@/lib/tr';
+import { ToolJsonLd } from '@/components/JsonLd';
 
 const baseMetadata: Metadata = {
-    title: 'Email DNS & MX Lookup: Check Email Hosting for Any Domain',
+    title: 'Email DNS & MX Lookup for Any Domain',
     description: 'Instantly query all DNS records for any domain. Check MX records (mail servers), A/AAAA IP addresses, and TXT records including SPF and DMARC policies. Free, live DNS verification tool — no signup needed.',
     keywords: ['dns lookup', 'mx record checker', 'email domain checker', 'spf record lookup', 'dmarc checker', 'dns record tool', 'check mx records', 'email verification dns', 'domain checker tool', 'a record lookup'],
     openGraph: {
@@ -26,6 +27,7 @@ export default async function DomainCheckerPage() {
     const locale = await getLocale();
     return (
         <div className="max-w-6xl mx-auto px-6 py-20 min-h-[80vh]">
+            <ToolJsonLd locale={locale} name="Email DNS & MX Lookup" path="/domain-checker" description="Look up MX, A/AAAA and TXT records (SPF, DMARC) for any domain to see where its email is hosted." category="UtilitiesApplication" />
             <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 text-gray-900 dark:text-white">
                     {tr(locale, 'Email DNS & MX Lookup')}<span className="text-indigo-500">.</span>
