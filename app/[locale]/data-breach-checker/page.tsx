@@ -2,6 +2,7 @@ import DataBreachChecker from '@/components/DataBreachChecker';
 import { getTranslations } from 'next-intl/server';
 import { tr } from '@/lib/tr';
 import { getLocale } from 'next-intl/server';
+import { ToolJsonLd } from '@/components/JsonLd';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
     const resolvedParams = await params;
@@ -17,6 +18,7 @@ export default async function DataBreachPage() {
     const locale = await getLocale();
     return (
         <div className="max-w-7xl mx-auto px-6 py-20 min-h-[80vh] flex flex-col items-center justify-center">
+            <ToolJsonLd locale={locale} name="Data Breach Checker" path="/data-breach-checker" description="Check whether an email address appears in known data breaches." category="SecurityApplication" />
             <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
                 <div className="text-center mb-12 max-w-3xl">
                     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 text-gray-900 dark:text-white">

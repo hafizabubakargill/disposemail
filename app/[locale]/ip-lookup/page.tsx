@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import IpLookupTool from '@/components/IpLookupTool';
 import { tr, localizeMeta } from '@/lib/tr';
+import { ToolJsonLd } from '@/components/JsonLd';
 
 const baseMetadata = {
-    title: 'What Is My IP Address? Free IP Lookup (IPv4, IPv6, ISP)',
+    title: 'What Is My IP Address? Free IP Lookup',
     description: 'See your public IP address and look up any IPv4 or IPv6 address: approximate location, internet provider, ASN and time zone. Free, no signup.',
     keywords: ['what is my ip', 'ip address lookup', 'find my ip', 'ipv4 ipv6 checker', 'isp lookup', 'asn lookup', 'ip geolocation', 'ip location tracker', 'free ip tool'],
     openGraph: {
@@ -24,6 +25,7 @@ export default async function IpLookupPage({ params }: { params: Promise<{ local
     const { locale } = await params;
     return (
         <div className="max-w-6xl mx-auto px-6 py-20 min-h-[80vh]">
+            <ToolJsonLd locale={locale} name="IP Address Lookup" path="/ip-lookup" description="See your public IPv4 or IPv6 address and look up any address: approximate location, internet provider, ASN and time zone." category="UtilitiesApplication" />
             <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 text-gray-900 dark:text-white">
                     {tr(locale, "IP Address Lookup")}<span className="text-orange-500">.</span>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'FAQ | DisposeMail — Disposable Email Questions Answered',
+    title: 'Disposable Email FAQ: Questions Answered',
     description: 'Frequently asked questions about DisposeMail. Learn how disposable email works, why it expires, what subdomain emails are, and how to stay anonymous online.',
     openGraph: {
         title: 'FAQ — DisposeMail Disposable Email',

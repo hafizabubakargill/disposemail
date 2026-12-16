@@ -1,6 +1,36 @@
 // Hand-written translations for hard-coded UI strings, keyed by the English text.
 type Entry = { es: string; pt: string; ru: string; zh: string };
 export const dict: Record<string, Entry> = {
+  "Email DNS & MX Lookup for Any Domain": {
+      "es": "Consulta DNS y MX de correo de cualquier dominio",
+      "pt": "Consulta DNS e MX de e-mail de qualquer domínio",
+      "ru": "DNS и MX почты для любого домена",
+      "zh": "任意域名的邮箱 DNS 与 MX 查询"
+  },
+  "What Is My IP Address? Free IP Lookup": {
+      "es": "¿Cuál es mi dirección IP? Consulta de IP gratis",
+      "pt": "Qual é o meu endereço IP? Consulta de IP grátis",
+      "ru": "Какой у меня IP-адрес? Бесплатная проверка IP",
+      "zh": "我的 IP 地址是什么？免费 IP 查询"
+  },
+  "Privacy & Security Blog: Tips and Guides": {
+      "es": "Blog de privacidad y seguridad: consejos y guías",
+      "pt": "Blog de privacidade e segurança: dicas e guias",
+      "ru": "Блог о приватности и безопасности: советы и руководства",
+      "zh": "隐私与安全博客：技巧与指南"
+  },
+  "When the recipient opens your link and clicks Reveal, the server hands over the encrypted note and deletes its record in the same step, so the link works only once.": {
+      "es": "Cuando el destinatario abre tu enlace y pulsa Mostrar, el servidor entrega la nota cifrada y elimina su registro en el mismo paso, por lo que el enlace solo funciona una vez.",
+      "pt": "Quando o destinatário abre seu link e clica em Revelar, o servidor entrega a nota criptografada e apaga o registro na mesma etapa, então o link funciona uma única vez.",
+      "ru": "Когда получатель открывает вашу ссылку и нажимает «Показать», сервер отдаёт зашифрованную заметку и в тот же момент удаляет запись, поэтому ссылка работает только один раз.",
+      "zh": "收件人打开链接并点击“显示”后，服务器会交出加密笔记并在同一步骤删除记录，因此链接只能使用一次。"
+  },
+  "Your browser encrypts the note before it is sent, and the key stays in the part of the link after the # sign, which is never sent to the server. We only ever store ciphertext, so we cannot read your note, and it is deleted after one view or after 24 hours.": {
+      "es": "Tu navegador cifra la nota antes de enviarla y la clave queda en la parte del enlace posterior al símbolo #, que nunca se envía al servidor. Solo almacenamos texto cifrado, así que no podemos leer tu nota, y se elimina tras una lectura o a las 24 horas.",
+      "pt": "Seu navegador criptografa a nota antes de enviá-la e a chave fica na parte do link depois do símbolo #, que nunca é enviada ao servidor. Armazenamos apenas texto cifrado, então não podemos ler sua nota, e ela é apagada após uma visualização ou após 24 horas.",
+      "ru": "Ваш браузер шифрует заметку перед отправкой, а ключ остаётся в части ссылки после знака #, которая никогда не отправляется на сервер. Мы храним только шифротекст, поэтому не можем прочитать вашу заметку, и она удаляется после одного просмотра или через 24 часа.",
+      "zh": "您的浏览器会在发送前加密笔记，密钥保存在链接中 # 符号之后的部分，该部分不会发送到服务器。我们只存储密文，因此无法读取您的笔记，笔记会在被查看一次后或 24 小时后删除。"
+  },
   "Cookie settings": {
     "es": "Configuración de cookies",
     "pt": "Configurações de cookies",

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Link } from '@/i18n-nav';
 import { getTranslations } from 'next-intl/server';
 import React from 'react';
+import { JsonLd, breadcrumbLd } from '@/components/JsonLd';
 import { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -95,6 +96,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd).replace(/</g, '\\u003c') }}
             />
+            <JsonLd data={breadcrumbLd(locale, [
+                { name: 'Home', path: '/' },
+                { name: 'Blog', path: '/blog' },
+                { name: post.title, path: `/blog/${slug}` },
+            ])} />
             <Link
                 href="/blog"
                 className="inline-flex items-center text-xs font-black uppercase tracking-widest text-gray-500 hover:text-blue-600 mb-12 transition-colors"

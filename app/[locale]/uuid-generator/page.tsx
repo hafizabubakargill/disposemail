@@ -1,6 +1,7 @@
 import UUIDGenerator from '@/components/UUIDGenerator';
 import { tr, localizeMeta } from '@/lib/tr';
 import { getLocale } from 'next-intl/server';
+import { ToolJsonLd } from '@/components/JsonLd';
 
 const baseMetadata = {
     title: 'UUID Generator: v1, v4, v5, v7 and GUID Online',
@@ -16,6 +17,7 @@ export default async function UUIDGeneratorPage() {
     const locale = await getLocale();
     return (
         <div className="max-w-7xl mx-auto px-6 py-20 min-h-[80vh] flex flex-col items-center justify-center">
+            <ToolJsonLd locale={locale} name="UUID Generator" path="/uuid-generator" description="Generate UUIDs in versions 1, 4, 5 and 7, the nil UUID and Windows-style GUIDs in your browser." category="DeveloperApplication" />
             <div className="text-center mb-12 max-w-2xl mx-auto">
                 <div className="inline-block px-3 py-1 mb-6 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-black tracking-widest uppercase rounded-full border border-blue-200 dark:border-blue-800/50">
                     {tr(locale, "Free Tools")}

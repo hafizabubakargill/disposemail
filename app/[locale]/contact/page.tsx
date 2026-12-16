@@ -4,9 +4,11 @@ import { useState } from "react";
 import { Link } from '@/i18n-nav';
 import { useTranslations } from 'next-intl';
 import { Turnstile } from '@marsidev/react-turnstile';
+import { useParams } from 'next/navigation';
 
 export default function ContactPage() {
     const t = useTranslations('Contact');
+    const { locale } = useParams();
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [formData, setFormData] = useState({
         name: '',
@@ -161,6 +163,31 @@ export default function ContactPage() {
                     )}
                 </div>
             </div>
+
+            {locale === 'en' && (
+                <section className="mt-20 max-w-3xl mx-auto text-gray-600 dark:text-gray-400 leading-relaxed space-y-4">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">What you can contact us about</h2>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li><strong>Bugs and problems:</strong> an email that did not arrive, a tool that behaves unexpectedly, or a page that will not load.</li>
+                        <li><strong>Privacy questions:</strong> how the service handles data, or a request about information you believe we hold.</li>
+                        <li><strong>Feedback and ideas:</strong> tools or guides you would like to see.</li>
+                        <li><strong>Partnerships and advertising:</strong> business enquiries.</li>
+                    </ul>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">What helps us answer quickly</h3>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>The page or tool involved, and what you expected to happen.</li>
+                        <li>Your browser and device, for example Chrome on Windows or Safari on iPhone.</li>
+                        <li>For a missing email, the sender and the time you waited. Our guide on <Link href="/blog/verification-email-not-arriving-fixes" className="text-blue-600 dark:text-blue-400 font-semibold underline">why verification emails do not arrive</Link> covers the common causes first.</li>
+                    </ul>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">Things we cannot do</h3>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>Recover an expired temporary inbox or its messages. They are deleted automatically after one hour and are not kept.</li>
+                        <li>Recover a Secure Note that has been read or has expired.</li>
+                        <li>Reset accounts on other websites. Contact that site directly.</li>
+                    </ul>
+                    <p>Please do not send passwords or other secrets in a message. For quick answers, check the <Link href="/faq" className="text-blue-600 dark:text-blue-400 font-semibold underline">FAQ</Link> first.</p>
+                </section>
+            )}
         </div>
     );
 }
