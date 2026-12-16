@@ -97,10 +97,10 @@ app.prepare().then(async () => {
     // Apply Global Site Limiter to everything
     server.use(globalSiteLimiter);
 
-    // Domain move: when CANONICAL_HOST is set (e.g. disposemail.app), legacy hosts 301 to it.
+    // Domain move: legacy hosts 301 to CANONICAL_HOST (default disposemail.app; set CANONICAL_HOST=off to disable).
     // Machine endpoints stay reachable on the old host so the Cloudflare email worker, the
     // browser extension and live sockets keep working during the transition.
-    const CANONICAL_HOST = (process.env.CANONICAL_HOST || '').toLowerCase();
+    const CANONICAL_HOST = (process.env.CANONICAL_HOST || 'disposemail.app').toLowerCase().replace(/^off$/, '');
     const LEGACY_HOSTS = new Set(['disposemail.xyz', 'www.disposemail.xyz', 'disposemail.co', 'www.disposemail.co', 'www.' + CANONICAL_HOST]);
     const KEEP_ON_LEGACY = /^\/(api|api-v1|x-feed|internal|socket\.io-live|\.well-known)(\/|\?|$)/;
     server.use((req, res, next) => {
