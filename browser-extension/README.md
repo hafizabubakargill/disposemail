@@ -10,7 +10,9 @@ A Chrome/Brave/Edge browser extension that detects email input fields on any web
 - 📋 **One-click Copy** — Copy to clipboard from the popup or inline button
 - 🌐 **SPA Support** — Works on dynamic, JavaScript-heavy sites via `MutationObserver`
 - 🌙 **Premium Dark UI** — Modern gradient popup with live glow effects
-- 🔒 **No external requests** — All address generation happens locally
+- 🔢 **Verification codes** — While the popup is open it checks the current address on disposemail.app and shows the latest messages and any code
+- 🌐 **One address per site** — The in-page button reuses a separate address for each website (the list stays in your browser)
+- 🔒 **Local generation** — Addresses are created in the browser
 
 ## Installation (Developer Mode)
 
@@ -34,6 +36,7 @@ Since this extension is not published on the Chrome Web Store yet, install it in
 | `content.js` | Injected into every page — detects email fields, adds button |
 | `content.css` | Scoped styles for the injected tooltip button |
 | `popup.html` | Extension popup UI (dark-mode) |
+| `codes.js` | Finds the verification code in a message |
 | `popup.js` | Popup logic — communicates with background service worker |
 
 ## How It Works

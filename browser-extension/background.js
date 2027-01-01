@@ -27,7 +27,9 @@ function generateAddress() {
 }
 
 // On install, generate a first address
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+    // This also fires on every update, which must not replace the user's address.
+    if (reason !== 'install') return;
     const address = generateAddress();
     chrome.storage.local.set({
         currentAddress: address,
@@ -36,6 +38,33 @@ chrome.runtime.onInstalled.addListener(() => {
         isPremium: false, // default free tier
     });
 });
+
+// Makes an address the current one, so the popup watches the inbox that was just used.
+function useAddress(address, data) {
+    const history = (data.addressHistory || []).filter((a) => a !== address);
+    history.unshift(address);
+    return { currentAddress: address, addressHistory: history.slice(0, 10), createdAt: Date.now() };
+}
+
+// One address per website, kept only in this browser. The site name comes from the sender,
+// never from the message, and the oldest entries are dropped beyond 200 sites.
+function siteAddress(sender, fresh, sendResponse) {
+    const host = new URL(sender.url).hostname.replace(/^www\./, '');
+    chrome.storage.local.get(['currentAddress', 'siteAddresses', 'addressHistory', 'uses'], (data) => {
+        const sites = data.siteAddresses || {};
+        const ownSite = /^disposemail\.(app|xyz)$/.test(host);
+        const address = ownSite && !fresh && data.currentAddress
+            ? data.currentAddress
+            : (!fresh && sites[host]) || generateAddress();
+        delete sites[host];
+        sites[host] = address;
+        for (const old of Object.keys(sites).slice(0, -200)) delete sites[old];
+        chrome.storage.local.set(
+            { ...useAddress(address, data), siteAddresses: sites, uses: (data.uses || 0) + (fresh ? 0 : 1) },
+            () => sendResponse({ address })
+        );
+    });
+}
 
 // Listen for messages from popup and content scripts
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
@@ -47,6 +76,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
                 isPremium: data.isPremium || false,
             });
         });
+        return true;
+    }
+
+    if (request.action === 'getSiteAddress' || request.action === 'newSiteAddress') {
+        siteAddress(sender, request.action === 'newSiteAddress', sendResponse);
         return true;
     }
 

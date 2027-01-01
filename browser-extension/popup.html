@@ -532,6 +532,25 @@
       background: #dbeafe;
       color: #1d4ed8;
     }
+    .inbox { margin-bottom: 4px; }
+    .inbox-status { font-size: 11px; color: #64748b; padding: 4px 0 8px; }
+    .mail {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 8px;
+    }
+    .mail-info { flex: 1; min-width: 0; }
+    .mail-from, .mail-subject { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mail-from { font-size: 10px; color: #64748b; }
+    .mail-subject { font-size: 11px; font-weight: 600; }
+    .mail-code {
+      font-family: monospace; font-size: 15px; font-weight: 800; color: #fff; background: #2563eb;
+      border: none; border-radius: 6px; padding: 6px 8px; cursor: pointer;
+    }
+    .rate-box { display: flex; align-items: center; gap: 8px; font-size: 11px; padding: 6px 0; }
+    .rate-box[hidden] { display: none; }
+    .rate-box span { flex: 1; }
+    .rate-box a { color: #3b82f6; font-weight: 700; }
+    .rate-box button { background: none; border: none; color: #64748b; cursor: pointer; font-size: 11px; }
   </style>
 </head>
 
@@ -606,6 +625,21 @@
       <div style="font-size:10px; color:#94a3b8; font-weight:600;">Scan to send mail to this address</div>
     </div>
 
+    <!-- Incoming mail, with any verification code pulled out -->
+    <div class="section-header">
+      <div class="section-title">Incoming mail</div>
+    </div>
+    <div id="inbox" class="inbox" aria-live="polite">
+      <div id="inbox-status" class="inbox-status">Checking…</div>
+      <div id="inbox-list"></div>
+    </div>
+
+    <div id="rate-box" class="rate-box" hidden>
+      <span>Is DisposeMail useful to you?</span>
+      <a id="rate-link" href="https://chromewebstore.google.com/detail/pfeljfajppgglbddgknmpgaioimijfjo/reviews" target="_blank">Rate it</a>
+      <button id="rate-dismiss">No thanks</button>
+    </div>
+
     <div class="divider"></div>
 
     <!-- Free Developer Tools -->
@@ -632,6 +666,7 @@
   </div>
 
   <script src="qrcode.js"></script>
+  <script src="codes.js"></script>
   <script src="popup.js"></script>
 </body>
 

@@ -116,6 +116,7 @@ document.getElementById('refresh-btn').addEventListener('click', async function 
         const { address } = await sendMsg('generateNew');
         currentAddress = address;
         renderEmail(address, displayEl);
+        clearInbox();
         document.getElementById('timer-text').textContent = '59:59';
         document.getElementById('timer-fill').style.width = '100%';
         updateInboxLink(address);
@@ -144,6 +145,76 @@ document.getElementById('qr-btn').addEventListener('click', function () {
     }
 });
 
+// ─── Incoming mail ────────────────────────────────────────────────────────────
+// Polled only while the popup is open. Everything from an email is set as text, never HTML.
+const INBOX_URL = 'https://disposemail.app/api/emails?address=';
+let shownMail = '';
+
+function mailRow(email) {
+    const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+    const info = el('div', 'mail-info', '');
+    info.append(el('div', 'mail-from', email.from_address || 'Unknown sender'), el('div', 'mail-subject', email.subject || '(No subject)'));
+    const row = el('div', 'mail', '');
+    row.append(info);
+    const code = extractCode(email);
+    if (code) {
+        const button = el('button', 'mail-code', code);
+        button.title = 'Copy code';
+        button.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Copied';
+            setTimeout(() => { button.textContent = code; }, 1500);
+            countUse();
+        });
+        row.append(button);
+    }
+    return row;
+}
+
+async function checkInbox() {
+    const address = currentAddress;
+    if (!address) return;
+    const status = document.getElementById('inbox-status');
+    try {
+        const res = await fetch(INBOX_URL + encodeURIComponent(address), { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        const emails = (await res.json()).slice(0, 3);
+        if (address !== currentAddress) return; // the address changed while we waited
+        status.textContent = emails.length ? '' : 'Waiting for mail to this address…';
+        const key = address + emails.map((e) => e.id).join();
+        if (key === shownMail) return;
+        shownMail = key;
+        document.getElementById('inbox-list').replaceChildren(...emails.map(mailRow));
+    } catch (e) {
+        status.textContent = "Couldn't check for mail. Open the full inbox below.";
+    }
+}
+
+function clearInbox() {
+    shownMail = '';
+    document.getElementById('inbox-list').replaceChildren();
+    document.getElementById('inbox-status').textContent = 'Checking…';
+}
+
+// ─── Rating request ───────────────────────────────────────────────────────────
+// Asked once, after the extension has been used a few times. The same question for everyone.
+function showRatingIfDue() {
+    chrome.storage.local.get(['uses', 'ratingDone'], ({ uses, ratingDone }) => {
+        document.getElementById('rate-box').hidden = ratingDone || (uses || 0) < 3;
+    });
+}
+
+function countUse() {
+    chrome.storage.local.get(['uses'], ({ uses }) => chrome.storage.local.set({ uses: (uses || 0) + 1 }, showRatingIfDue));
+}
+
+for (const id of ['rate-link', 'rate-dismiss']) {
+    document.getElementById(id).addEventListener('click', () => {
+        chrome.storage.local.set({ ratingDone: true });
+        document.getElementById('rate-box').hidden = true;
+    });
+}
+
 // Theme Switcher
 const themeBtn = document.getElementById('theme-toggle');
 if (themeBtn) {
@@ -160,4 +231,6 @@ if (themeBtn) {
     });
 }
 
-loadAndRender();
+loadAndRender().then(checkInbox);
+setInterval(checkInbox, 5000);
+showRatingIfDue();
