@@ -1,5 +1,5 @@
 import { blogPosts } from "@/lib/blog";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Link } from '@/i18n-nav';
 import { getTranslations } from 'next-intl/server';
 import React from 'react';
@@ -20,10 +20,15 @@ export async function generateStaticParams() {
     return params;
 }
 
+// Posts that were never translated fall back to the English original on locale URLs.
+function findPost(locale: string, slug: string) {
+    const own = (blogPosts[locale] || blogPosts.en).find((p) => p.slug === slug);
+    return { post: own || blogPosts.en.find((p) => p.slug === slug), isFallback: !own };
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
     const { locale, slug } = await params;
-    const localePosts = blogPosts[locale] || blogPosts.en;
-    const post = localePosts.find((p) => p.slug === slug);
+    const { post, isFallback } = findPost(locale, slug);
 
     if (!post) return {};
 
@@ -53,8 +58,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         },
         robots: noindex ? { index: false, follow: true } : undefined,
         alternates: {
-            canonical: `https://disposemail.app/${locale === 'en' ? '' : locale + '/'}blog/${slug}`,
-            // Non-English post copies are noindexed (and untranslated ones redirect to English),
+            canonical: `https://disposemail.app/${locale === 'en' || isFallback ? '' : locale + '/'}blog/${slug}`,
+            // Non-English post copies are noindexed (untranslated ones show the English text),
             // so only the English version is advertised as an alternate.
             languages: {
                 'en': `https://disposemail.app/blog/${slug}`,
@@ -67,14 +72,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
     const { slug, locale } = await params;
     const t = await getTranslations({ locale, namespace: 'Blog' });
-    const localePosts = blogPosts[locale] || blogPosts.en;
-    const post = localePosts.find((p) => p.slug === slug);
+    const { post } = findPost(locale, slug);
 
-    if (!post) {
-        // Untranslated posts only exist in English: send non-English visitors there.
-        if (locale !== 'en' && blogPosts.en.some((p) => p.slug === slug)) redirect(`/blog/${slug}`);
-        notFound();
-    }
+    if (!post) notFound();
 
     const published = new Date(post.date);
     const articleLd = {

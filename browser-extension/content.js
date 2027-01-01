@@ -12,7 +12,7 @@
     let activeInput = null;
 
     // Two-way live inbox sync when visiting disposemail.xyz directly
-    if (/disposemail\.(xyz|app)$/.test(window.location.hostname)) {
+    if (/^(www\.)?disposemail\.(xyz|app)$/.test(window.location.hostname)) {
         let lastSyncAddr = localStorage.getItem('disposemail_address');
         setInterval(() => {
             try {
@@ -72,7 +72,10 @@
     }
 
     // ─── Create the suggestion dropdown ───────────────────────────────────────
-    function createDropdown(address) {
+    // The page can read anything placed in its DOM, and an address opens its inbox. So the
+    // address is only written into the page when a real (not script-generated) click asks for it.
+    function createDropdown(initialAddress) {
+        let address = initialAddress;
         const div = document.createElement('div');
         div.className = 'dm-suggestion';
         div.innerHTML = `
@@ -83,7 +86,7 @@
           </div>
           <div class="dm-suggestion-text">
             <div class="dm-label">DisposeMail — Protect your inbox</div>
-            <div class="dm-address">${address}</div>
+            <div class="dm-address">Fill a temporary email</div>
           </div>
         </div>
         <div class="dm-suggestion-actions">
@@ -94,9 +97,10 @@
         </div>
       </div>`;
 
-        div.querySelector('.dm-use-btn').addEventListener('mousedown', async (e) => {
+        div.querySelector('.dm-use-btn').addEventListener('mousedown', (e) => {
             e.preventDefault();
             e.stopPropagation();
+            if (!e.isTrusted) return;
             fillInput(activeInput, address);
             hideDropdown();
         });
@@ -104,16 +108,11 @@
         div.querySelector('.dm-refresh-btn').addEventListener('mousedown', async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const addrEl = div.querySelector('.dm-address');
-            addrEl.textContent = 'Generating…';
-            const newAddr = await refreshAddress();
-            addrEl.textContent = newAddr;
-            // update use button
-            div.querySelector('.dm-use-btn').addEventListener('mousedown', (e2) => {
-                e2.preventDefault(); e2.stopPropagation();
-                fillInput(activeInput, newAddr);
-                hideDropdown();
-            }, { once: true });
+            if (!e.isTrusted) return;
+            const label = div.querySelector('.dm-address');
+            label.textContent = 'Generating…';
+            address = await refreshAddress();
+            label.textContent = 'New address ready';
         });
 
         return div;
@@ -183,7 +182,7 @@
 
         input.addEventListener('focus', async () => {
             // Only show if input is still empty or already has our address
-            if (input.value && !input.value.includes('disposemail.xyz')) return;
+            if (input.value && input.value !== currentAddress) return;
             const address = currentAddress || await getAddress();
             showDropdown(input, address);
         });
@@ -195,7 +194,7 @@
 
         input.addEventListener('input', () => {
             // Hide if user starts typing their own address
-            if (activeDropdown && input.value && !input.value.includes('disposemail.xyz')) {
+            if (activeDropdown && input.value && input.value !== currentAddress) {
                 hideDropdown();
             }
         });

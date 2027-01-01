@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
@@ -28,6 +28,18 @@ export const Hero = ({
     const t = useTranslations('Hero');
     const [copied, setCopied] = useState(false);
     const [showQR, setShowQR] = useState(false);
+    const [qrSrc, setQrSrc] = useState('');
+
+    // Drawn in the browser: the address opens the inbox, so it must not go to a third-party QR service.
+    useEffect(() => {
+        if (!showQR || !email) return;
+        let cancelled = false;
+        import('qrcode')
+            .then((m) => m.default.toDataURL(`mailto:${email}`, { width: 180, margin: 1 }))
+            .then((url) => { if (!cancelled) setQrSrc(url); })
+            .catch(() => { if (!cancelled) setQrSrc(''); });
+        return () => { cancelled = true; };
+    }, [showQR, email]);
 
     const formatTime = (seconds: number) => {
         const mins = Math.floor(seconds / 60);
@@ -252,7 +264,7 @@ export const Hero = ({
                         <div className="bg-white p-4 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.2)] border border-gray-100 flex flex-col items-center">
                             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white rotate-45 border-r border-b border-gray-100"></div>
                             <img
-                                src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent('mailto:' + email)}`}
+                                src={qrSrc || undefined}
                                 alt="QR Code"
                                 className="w-40 h-40"
                             />
