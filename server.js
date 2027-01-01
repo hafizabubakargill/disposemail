@@ -17,6 +17,8 @@ const sanitizeHtml = require('sanitize-html');
 // Config
 const dev = process.env.NODE_ENV !== 'production';
 const PORT = process.env.PORT || 3000;
+const { cachePublicPages } = require('./lib/page-cache');
+
 // No built-in fallbacks: a missing secret must never become a publicly known one.
 // Without WEBHOOK_SECRET every webhook/rescue call is rejected.
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || '';
@@ -125,6 +127,8 @@ app.prepare().then(async () => {
     server.get(['/sitemap_index.xml', '/sitemap-index.xml', '/sitemap1.xml', '/sitemap_index.xml.gz'], (req, res) => {
         return res.redirect(301, 'https://disposemail.app/sitemap.xml');
     });
+
+    server.use(cachePublicPages);
 
     // --- 1. CORE API WRAPPER ---
     server.use((req, res, next) => {

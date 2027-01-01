@@ -24,6 +24,7 @@ export function LanguageSwitcher() {
     const switchLanguage = (newLocale: string) => {
         setIsOpen(false);
         if (newLocale === locale) return;
+        document.cookie = `NEXT_LOCALE=${newLocale}; path=/; samesite=lax; secure`;
 
         startTransition(() => {
             // pathname usually starts with /en or /es due to next-intl middleware
