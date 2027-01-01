@@ -180,8 +180,10 @@
     "sec4_desc": "If you accept analytics cookies, we use Google Analytics to count visits and see which pages are useful; it is not loaded if you reject. Separately, our servers and Cloudflare process IP addresses temporarily for rate limiting and abuse prevention, and we do not link them to inbox contents. If you use the contact form, your message and IP address are emailed to us so we can reply and block abuse.",
     "sec5_title": "5. Your rights and legal requests",
     "sec5_desc": "Because messages are deleted after 60 minutes, we usually cannot retrieve expired emails. If a valid legal order requires it, we can only provide what still exists at that time. Under laws such as the GDPR you may ask what data we hold about you or request its deletion by emailing support@disposemail.xyz.",
-    "effective_date": "Effective: November 2026",
-    "verified": "HTTPS secured"
+    "effective_date": "Effective: January 2027",
+    "verified": "HTTPS secured",
+    "sec6_title": "6. Browser extension",
+    "sec6_desc": "The DisposeMail browser extension creates addresses in your browser. It keeps your current address, up to 10 recent ones and the address used on each website (up to 200 sites) in your browser's local storage; that list of websites is not sent to us. While the popup is open, it sends the current address to our server every five seconds to check for new messages. It looks for email fields on the pages you visit so it can offer to fill them, and does not send page content to us. Removing the extension deletes what it stored."
   },
   "Terms": {
     "title": "Terms of Service",

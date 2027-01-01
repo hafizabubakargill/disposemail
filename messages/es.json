@@ -180,8 +180,10 @@
     "sec4_desc": "Si aceptas las cookies de analítica, usamos Google Analytics para contar visitas y ver qué páginas son útiles; no se carga si las rechazas. Por separado, nuestros servidores y Cloudflare procesan temporalmente direcciones IP para limitar solicitudes y prevenir abusos, y no las vinculamos con el contenido de las bandejas. Si usas el formulario de contacto, tu mensaje y tu dirección IP se nos envían por correo para poder responder y bloquear abusos.",
     "sec5_title": "5. Tus derechos y requerimientos legales",
     "sec5_desc": "Como los mensajes se eliminan a los 60 minutos, normalmente no podemos recuperar correos caducados. Si una orden legal válida lo exige, solo podemos facilitar lo que exista en ese momento. Según leyes como el RGPD, puedes preguntar qué datos tenemos sobre ti o solicitar su eliminación escribiendo a support@disposemail.xyz.",
-    "effective_date": "Vigente desde: noviembre de 2026",
-    "verified": "Protegido con HTTPS"
+    "effective_date": "Vigente: enero de 2027",
+    "verified": "Protegido con HTTPS",
+    "sec6_title": "6. Extensión del navegador",
+    "sec6_desc": "La extensión de DisposeMail crea las direcciones en tu navegador. Guarda en el almacenamiento local la dirección actual, hasta 10 recientes y la dirección usada en cada sitio web (hasta 200 sitios); esa lista de sitios no se nos envía. Mientras la ventana de la extensión está abierta, envía la dirección actual a nuestro servidor cada cinco segundos para buscar mensajes nuevos. Busca campos de correo en las páginas que visitas para ofrecerte rellenarlos y no nos envía el contenido de las páginas. Al quitar la extensión se borra lo que guardó."
   },
   "Terms": {
     "title": "Términos de Servicio",
