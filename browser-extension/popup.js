@@ -13,7 +13,8 @@ function sendMsg(action, data = {}) {
 function renderEmail(address, el) {
     if (!address) { el.textContent = 'Generating…'; return; }
     const [user, domain] = address.split('@');
-    el.innerHTML = `<span class="email-username">${user}</span><span class="email-domain">@${domain}</span>`;
+    const part = (cls, text) => Object.assign(document.createElement('span'), { className: cls, textContent: text });
+    el.replaceChildren(part('email-username', user), part('email-domain', '@' + domain));
     el.classList.remove('loading');
 }
 
@@ -137,7 +138,8 @@ document.getElementById('qr-btn').addEventListener('click', function () {
     if (box.classList.contains('active')) {
         box.classList.remove('active');
     } else {
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent('mailto:' + currentAddress)}`;
+        // Drawn locally so the address never leaves the browser.
+        QRCode.toDataURL('mailto:' + currentAddress, { width: 160, margin: 1 }).then((url) => { img.src = url; });
         box.classList.add('active');
     }
 });

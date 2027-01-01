@@ -67,6 +67,11 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 
     if (request.action === 'setAddressFromWebsite') {
+        // The value comes from page storage: accept only something shaped like an address.
+        if (!/^[a-z0-9._+-]{1,64}@[a-z0-9.-]{3,190}$/i.test(request.address || '')) {
+            sendResponse({ success: false });
+            return true;
+        }
         chrome.storage.local.get(['currentAddress', 'addressHistory'], (data) => {
             if (data.currentAddress !== request.address) {
                 const history = data.addressHistory || [];
