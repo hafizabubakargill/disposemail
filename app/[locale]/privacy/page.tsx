@@ -59,6 +59,15 @@ export default function PrivacyPolicy() {
                             {t('sec5_desc')}
                         </p>
                     </section>
+
+                    <section id="extension">
+                        <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-3">
+                            {t('sec6_title')}
+                        </h2>
+                        <p>
+                            {t('sec6_desc')}
+                        </p>
+                    </section>
                 </div>
 
                 <div className="mt-16 pt-8 border-t border-gray-100 dark:border-[#222] text-[11px] text-gray-400 font-bold uppercase tracking-widest flex justify-between">
