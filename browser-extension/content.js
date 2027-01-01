@@ -52,12 +52,12 @@
         });
     }
 
-    function refreshAddress() {
+    function siteAddress(action) {
         return new Promise((resolve) => {
             try {
-                chrome.runtime.sendMessage({ action: 'generateNew' }, (res) => {
-                    if (chrome.runtime.lastError) { resolve(generateFallback()); return; }
-                    currentAddress = res?.address;
+                chrome.runtime.sendMessage({ action }, (res) => {
+                    if (chrome.runtime.lastError || !res?.address) { resolve(generateFallback()); return; }
+                    currentAddress = res.address;
                     resolve(currentAddress);
                 });
             } catch (e) { resolve(generateFallback()); }
@@ -74,8 +74,7 @@
     // ─── Create the suggestion dropdown ───────────────────────────────────────
     // The page can read anything placed in its DOM, and an address opens its inbox. So the
     // address is only written into the page when a real (not script-generated) click asks for it.
-    function createDropdown(initialAddress) {
-        let address = initialAddress;
+    function createDropdown() {
         const div = document.createElement('div');
         div.className = 'dm-suggestion';
         div.innerHTML = `
@@ -86,7 +85,7 @@
           </div>
           <div class="dm-suggestion-text">
             <div class="dm-label">DisposeMail — Protect your inbox</div>
-            <div class="dm-address">Fill a temporary email</div>
+            <div class="dm-address">Fill this site's email</div>
           </div>
         </div>
         <div class="dm-suggestion-actions">
@@ -97,11 +96,13 @@
         </div>
       </div>`;
 
-        div.querySelector('.dm-use-btn').addEventListener('mousedown', (e) => {
+        div.querySelector('.dm-use-btn').addEventListener('mousedown', async (e) => {
             e.preventDefault();
             e.stopPropagation();
             if (!e.isTrusted) return;
-            fillInput(activeInput, address);
+            const input = activeInput; // blur can clear activeInput while the address loads
+            const address = await siteAddress('getSiteAddress');
+            fillInput(input, address);
             hideDropdown();
         });
 
@@ -111,7 +112,7 @@
             if (!e.isTrusted) return;
             const label = div.querySelector('.dm-address');
             label.textContent = 'Generating…';
-            address = await refreshAddress();
+            await siteAddress('newSiteAddress');
             label.textContent = 'New address ready';
         });
 
@@ -127,11 +128,11 @@
         };
     }
 
-    function showDropdown(input, address) {
+    function showDropdown(input) {
         hideDropdown();
         activeInput = input;
         const pos = getDropdownPosition(input);
-        const dropdown = createDropdown(address);
+        const dropdown = createDropdown();
         dropdown.style.position = 'absolute';
         dropdown.style.top = pos.top + 'px';
         dropdown.style.left = pos.left + 'px';
@@ -183,8 +184,7 @@
         input.addEventListener('focus', async () => {
             // Only show if input is still empty or already has our address
             if (input.value && input.value !== currentAddress) return;
-            const address = currentAddress || await getAddress();
-            showDropdown(input, address);
+            showDropdown(input);
         });
 
         input.addEventListener('blur', () => {
