@@ -6,12 +6,12 @@ import { tr, localizeMeta } from '@/lib/tr';
 import { ToolJsonLd } from '@/components/JsonLd';
 
 const baseMetadata: Metadata = {
-    title: 'Email DNS & MX Lookup for Any Domain',
-    description: 'Instantly query all DNS records for any domain. Check MX records (mail servers), A/AAAA IP addresses, and TXT records including SPF and DMARC policies. Free, live DNS verification tool — no signup needed.',
-    keywords: ['dns lookup', 'mx record checker', 'email domain checker', 'spf record lookup', 'dmarc checker', 'dns record tool', 'check mx records', 'email verification dns', 'domain checker tool', 'a record lookup'],
+    title: "Email Hosting Lookup: Find Who Hosts a Domain's Email",
+    description: "Free email hosting lookup: enter a domain or email address to see which provider hosts its mail, with MX, SPF, DMARC and other DNS records. No signup.",
+    keywords: ['email hosting lookup', 'who hosts my email', 'dns lookup', 'mx record checker', 'email domain checker', 'spf record lookup', 'dmarc checker', 'dns record tool', 'check mx records', 'email verification dns', 'domain checker tool', 'a record lookup'],
     openGraph: {
-        title: 'Email DNS & MX Lookup | DisposeMail',
-        description: 'Lookup MX records (email servers), A/AAAA IP addresses, and TXT records (SPF, DMARC) for any domain. Live, private, client-side DNS queries.',
+        title: 'Email Hosting Lookup | DisposeMail',
+        description: "Free email hosting lookup: enter a domain or email address to see which provider hosts its mail, with MX, SPF, DMARC and other DNS records. No signup.",
         url: 'https://disposemail.app/domain-checker',
         type: 'website',
         siteName: 'DisposeMail',
@@ -27,16 +27,18 @@ export default async function DomainCheckerPage() {
     const locale = await getLocale();
     return (
         <div className="max-w-6xl mx-auto px-6 py-20 min-h-[80vh]">
-            <ToolJsonLd locale={locale} name="Email DNS & MX Lookup" path="/domain-checker" description="Look up MX, A/AAAA and TXT records (SPF, DMARC) for any domain to see where its email is hosted." category="UtilitiesApplication" />
+            <ToolJsonLd locale={locale} name="Email Hosting Lookup" path="/domain-checker" description="Look up MX, A/AAAA and TXT records (SPF, DMARC) for any domain to see where its email is hosted." category="UtilitiesApplication" />
             <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-black tracking-tighter mb-4 text-gray-900 dark:text-white">
-                    {tr(locale, 'Email DNS & MX Lookup')}<span className="text-indigo-500">.</span>
+                    {tr(locale, 'Email Hosting Lookup')}<span className="text-indigo-500">.</span>
                 </h1>
-                <p className="text-lg text-gray-500 max-w-2xl mx-auto">{tr(locale, 'Instantly check MX mail servers, A/AAAA server IPs, and TXT records (SPF & DMARC) for any domain — live, private, and completely free.')}</p>
+                <p className="text-lg text-gray-500 max-w-2xl mx-auto">{tr(locale, "Enter a domain or email address to see who hosts its email, along with MX, SPF, DMARC and other DNS records. Free, no signup.")}</p>
             </div>
             <DomainCheckerTool />
 
             <section className="max-w-3xl mx-auto mt-20 text-left space-y-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{tr(locale, "How do I find who hosts a domain's email?")}</h2>
+                <p>{tr(locale, "Enter the domain above. The tool reads its MX records and names the provider, such as Google Workspace, Microsoft 365 or Zoho Mail, when it recognises the mail server. If the domain sits behind a mail filter or a forwarding service, the result shows that service, because the mailbox behind it is not visible in public DNS.")}</p>
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{tr(locale, 'What does an email DNS check show?')}</h2>
                 <p>{tr(locale, "Every domain that receives email publishes DNS records that say which servers handle its mail. This tool looks those records up so you can see where a domain's email is hosted and whether it is set up correctly.")}</p>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">{tr(locale, 'MX records: who hosts the email')}</h3>

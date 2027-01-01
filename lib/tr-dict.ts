@@ -1,6 +1,42 @@
 // Hand-written translations for hard-coded UI strings, keyed by the English text.
 type Entry = { es: string; pt: string; ru: string; zh: string };
 export const dict: Record<string, Entry> = {
+  "Email Hosting Lookup: Find Who Hosts a Domain's Email": {
+      "es": "Consulta de alojamiento de correo: quién aloja el correo de un dominio",
+      "pt": "Consulta de hospedagem de e-mail: quem hospeda o e-mail de um domínio",
+      "ru": "Проверка почтового хостинга: кто обслуживает почту домена",
+      "zh": "邮箱托管查询：查看域名邮件由谁托管"
+  },
+  "Free email hosting lookup: enter a domain or email address to see which provider hosts its mail, with MX, SPF, DMARC and other DNS records. No signup.": {
+      "es": "Consulta gratis de alojamiento de correo: escribe un dominio o una dirección y mira qué proveedor aloja su correo, con registros MX, SPF, DMARC y DNS. Sin registro.",
+      "pt": "Consulta gratuita de hospedagem de e-mail: digite um domínio ou endereço e veja qual provedor hospeda o e-mail, com registros MX, SPF, DMARC e DNS. Sem cadastro.",
+      "ru": "Бесплатная проверка почтового хостинга: введите домен или адрес и узнайте провайдера почты, а также записи MX, SPF, DMARC и другие DNS-записи. Без регистрации.",
+      "zh": "免费邮箱托管查询：输入域名或邮箱地址，查看邮件由哪家服务商托管，并显示 MX、SPF、DMARC 等 DNS 记录。无需注册。"
+  },
+  "Email Hosting Lookup": {
+      "es": "Consulta de alojamiento de correo",
+      "pt": "Consulta de hospedagem de e-mail",
+      "ru": "Проверка почтового хостинга",
+      "zh": "邮箱托管查询"
+  },
+  "Enter a domain or email address to see who hosts its email, along with MX, SPF, DMARC and other DNS records. Free, no signup.": {
+      "es": "Escribe un dominio o una dirección para ver quién aloja su correo, junto con los registros MX, SPF, DMARC y DNS. Gratis y sin registro.",
+      "pt": "Digite um domínio ou endereço para ver quem hospeda o e-mail, junto com os registros MX, SPF, DMARC e DNS. Grátis e sem cadastro.",
+      "ru": "Введите домен или адрес, чтобы узнать, кто обслуживает почту, и посмотреть записи MX, SPF, DMARC и другие. Бесплатно и без регистрации.",
+      "zh": "输入域名或邮箱地址，查看邮件托管商以及 MX、SPF、DMARC 等 DNS 记录。免费，无需注册。"
+  },
+  "How do I find who hosts a domain's email?": {
+      "es": "¿Cómo saber quién aloja el correo de un dominio?",
+      "pt": "Como descobrir quem hospeda o e-mail de um domínio?",
+      "ru": "Как узнать, кто обслуживает почту домена?",
+      "zh": "如何查询域名邮件由谁托管？"
+  },
+  "Enter the domain above. The tool reads its MX records and names the provider, such as Google Workspace, Microsoft 365 or Zoho Mail, when it recognises the mail server. If the domain sits behind a mail filter or a forwarding service, the result shows that service, because the mailbox behind it is not visible in public DNS.": {
+      "es": "Escribe el dominio arriba. La herramienta lee sus registros MX y nombra al proveedor, como Google Workspace, Microsoft 365 o Zoho Mail, cuando reconoce el servidor de correo. Si el dominio usa un filtro de correo o un servicio de reenvío, el resultado muestra ese servicio, porque el buzón que hay detrás no aparece en el DNS público.",
+      "pt": "Digite o domínio acima. A ferramenta lê os registros MX e informa o provedor, como Google Workspace, Microsoft 365 ou Zoho Mail, quando reconhece o servidor de e-mail. Se o domínio usa um filtro de e-mail ou um serviço de encaminhamento, o resultado mostra esse serviço, porque a caixa postal por trás dele não aparece no DNS público.",
+      "ru": "Введите домен выше. Инструмент читает его MX-записи и называет провайдера, например Google Workspace, Microsoft 365 или Zoho Mail, если узнаёт почтовый сервер. Если домен использует почтовый фильтр или пересылку, будет показан этот сервис, потому что ящик за ним не виден в публичном DNS.",
+      "zh": "在上方输入域名。本工具读取其 MX 记录，并在识别出邮件服务器时给出服务商名称，例如 Google Workspace、Microsoft 365 或 Zoho Mail。如果该域名使用邮件过滤或转发服务，结果显示的是该服务，因为其背后的邮箱不会出现在公共 DNS 中。"
+  },
   "Email DNS & MX Lookup for Any Domain": {
       "es": "Consulta DNS y MX de correo de cualquier dominio",
       "pt": "Consulta DNS e MX de e-mail de qualquer domínio",

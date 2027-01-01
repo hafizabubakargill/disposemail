@@ -1,5 +1,15 @@
 'use client';
 import { useState } from 'react';
+import { useLocale } from 'next-intl';
+import { mailProvider } from '@/lib/mail-provider';
+
+const LABELS: Record<string, { hosted: string; unknown: string; none: string }> = {
+    en: { hosted: 'Email hosted by', unknown: 'Provider not recognised. Mail server:', none: 'This domain does not accept email.' },
+    es: { hosted: 'Correo alojado en', unknown: 'Proveedor no reconocido. Servidor de correo:', none: 'Este dominio no acepta correo.' },
+    pt: { hosted: 'E-mail hospedado por', unknown: 'Provedor não reconhecido. Servidor de e-mail:', none: 'Este domínio não aceita e-mail.' },
+    ru: { hosted: 'Почту обслуживает', unknown: 'Провайдер не определён. Почтовый сервер:', none: 'Этот домен не принимает почту.' },
+    zh: { hosted: '邮件托管商：', unknown: '未识别的服务商。邮件服务器：', none: '该域名不接收邮件。' },
+};
 
 // Cloudflare DNS types
 const DNS_TYPES = { A: 1, AAAA: 28, MX: 15, TXT: 16, NS: 2 };
@@ -19,6 +29,7 @@ interface AllRecords {
 }
 
 export default function DomainCheckerTool() {
+    const labels = LABELS[useLocale()] || LABELS.en;
     const [domain, setDomain] = useState('');
     const [records, setRecords] = useState<AllRecords | null>(null);
     const [loading, setLoading] = useState(false);
@@ -162,6 +173,17 @@ export default function DomainCheckerTool() {
             {status === 'success' && records && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in slide-in-from-bottom-4">
                     
+                    {/* Who hosts the email: the lowest-preference MX record decides */}
+                    <div className="lg:col-span-12 rounded-3xl p-6 border border-indigo-200 dark:border-indigo-900/40 bg-indigo-50 dark:bg-indigo-900/10 text-center">
+                        {!records.mx[0]?.exchange ? (
+                            <p className="font-black text-gray-900 dark:text-white">{labels.none}</p>
+                        ) : mailProvider(records.mx[0].exchange) ? (
+                            <p className="text-gray-600 dark:text-gray-300">{labels.hosted} <strong className="block text-2xl font-black text-gray-900 dark:text-white">{mailProvider(records.mx[0].exchange)}</strong></p>
+                        ) : (
+                            <p className="text-gray-600 dark:text-gray-300">{labels.unknown} <strong className="block font-mono break-all text-gray-900 dark:text-white">{records.mx[0].exchange}</strong></p>
+                        )}
+                    </div>
+
                     {/* LEFT COLUMN: MX & A/AAAA */}
                     <div className="lg:col-span-7 space-y-6">
                         {/* MX RECORDS */}
